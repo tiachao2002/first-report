@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>抽鬼牌小遊戲</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-badge">Cute Card Game</div>
+      <h1>抽鬼牌 Old Maid</h1>
+      <p>和電腦對戰，點擊抽牌並讓相同數字的牌自動配對消失。</p>
+    </header>
+
+    <main class="game-shell">
+      <section class="status-panel">
+        <div class="status-card">
+          <div class="status-title">剩餘牌數</div>
+          <div id="remaining-count" class="status-value">0</div>
+        </div>
+        <div class="status-card">
+          <div class="status-title">目前回合</div>
+          <div id="turn-label" class="status-value">玩家</div>
+        </div>
+      </section>
+
+      <section class="board-panel">
+        <div class="hand-panel computer-panel">
+          <div class="hand-header">
+            <span>電腦的牌</span>
+            <span id="computer-count" class="hand-count">0</span>
+          </div>
+          <div id="computer-cards" class="card-row"></div>
+        </div>
+
+        <div class="action-panel">
+          <div class="draw-card-box">
+            <img id="last-card-image" class="drawn-card" src="https://deckofcardsapi.com/static/img/back.png" alt="抽到的牌" />
+            <p id="action-message">點擊「抽一張」開始遊戲。</p>
+          </div>
+          <button id="draw-button" class="game-button">抽一張</button>
+          <button id="restart-button" class="game-button secondary">重新開始</button>
+        </div>
+
+        <div class="hand-panel player-panel">
+          <div class="hand-header">
+            <span>你的牌</span>
+            <span id="player-count" class="hand-count">0</span>
+          </div>
+          <div id="player-cards" class="card-row"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="result-overlay" class="result-overlay hidden">
+    <div class="result-card">
+      <div id="result-title" class="result-title">勝利！</div>
+      <p id="result-text">你成功讓電腦拿到鬼牌，遊戲結束。</p>
+      <button id="result-restart" class="game-button">再玩一次</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
